@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>יום בירושלים — טיול שנתי כיתה ה׳</title>
+<meta name="description" content="מסלול הטיול השנתי של כיתה ה׳ בירושלים: משכנות שאננים, טחנת הרוח של מונטיפיורי, תצפית להר הזיתים והרובע היהודי — עם התמונות מהדרך.">
+<meta name="theme-color" content="#1d1a15">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233e5236'/%3E%3Cg stroke='%23f7f1e6' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M16 15.5V5'/%3E%3Cpath d='M16 15.5 24 20'/%3E%3Cpath d='M16 15.5 8 20'/%3E%3Cpath d='M16 15.5V27'/%3E%3C/g%3E%3Ccircle cx='16' cy='15.5' r='1.9' fill='%23e8c47a'/%3E%3C/svg%3E">
+<meta property="og:title" content="יום בירושלים · טיול שנתי כיתה ה׳">
+<meta property="og:description" content="המסלול והתמונות מהטיול השנתי בירושלים.">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">דלג לתוכן</a>
+
+<header class="hero">
+  <img class="hero__img" id="heroImg" alt="" fetchpriority="high" decoding="async">
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__inner">
+    <p class="kicker" id="kicker"></p>
+    <h1 class="hero__title" id="heroTitle"></h1>
+    <p class="hero__lede" id="heroLede"></p>
+    <ul class="facts" id="facts"></ul>
+  </div>
+</header>
+
+<nav class="nav" aria-label="ניווט באתר">
+  <a class="nav__brand" href="#top">
+    <span class="nav__dot" aria-hidden="true"></span>
+    <span id="navTitle">יום בירושלים</span>
+  </a>
+  <div class="nav__links">
+    <a href="#route">המסלול</a>
+    <a href="#map">המפה</a>
+    <a href="#gallery">התמונות</a>
+    <a href="#about">על הדרך</a>
+  </div>
+</nav>
+
+<main id="main">
+
+  <section class="section" id="route">
+    <div class="section__head">
+      <p class="kicker">המסלול</p>
+      <h2>חמש עצירות, יום אחד</h2>
+      <p class="section__sub">השעות נלקחו מהתמונות עצמן — כך אפשר לשחזר בדיוק איפה היינו ומתי.</p>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section class="section" id="map">
+    <div class="section__head">
+      <p class="kicker">המפה</p>
+      <h2>איפה עברנו</h2>
+      <p class="section__sub">הנקודות ממוקמות לפי זיהוי המקומות בתמונות — קובצי התמונות עצמם לא הכילו נתוני מיקום.</p>
+    </div>
+    <figure class="map">
+      <div class="map__frame" id="mapFrame">
+        <img src="assets/map.jpg" width="1240" height="1007" loading="lazy" alt="מפה של משכנות שאננים, ימין משה, גיא בן הינום והרובע היהודי">
+        <svg class="map__route" id="mapRoute" aria-hidden="true" preserveAspectRatio="none"></svg>
+      </div>
+      <figcaption class="map__credit">
+        <span>המפה: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></span>
+        <span>הליכה של כ־3 ק״מ בין העצירות · הקו מחושב לפי רשת השבילים (OSRM), להמחשה בלבד — לא לניווט.</span>
+        <span><a href="assets/map.jpg" target="_blank" rel="noopener">המפה בגודל מלא ↗</a></span>
+      </figcaption>
+      <ul class="map__legend" id="mapLegend"></ul>
+    </figure>
+  </section>
+
+  <section class="section section--tint" id="gallery">
+    <div class="section__head">
+      <p class="kicker">התמונות</p>
+      <h2>כל מה שצולם בדרך</h2>
+      <p class="section__sub">לוחצים על תמונה כדי לפתוח אותה גדולה. במובייל אפשר להחליק ימינה ושמאלה.</p>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="סינון תמונות לפי תחנה"></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>אין תמונות בתחנה הזאת עדיין.</p>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section__head">
+      <p class="kicker">על הדרך</p>
+      <h2>שלושה דברים שכדאי לדעת</h2>
+    </div>
+    <div class="notes">
+      <article class="note">
+        <span class="note__num">1857</span>
+        <h3>טחנת הרוח</h3>
+        <p>משה מונטיפיורי בנה אותה כדי שתושבי משכנות שאננים יתפרנסו מטחינת קמח ולא ייאלצו לחיות מכספי התרומות. הכנפיים של היום הן שחזור — אבל האבן מקורית.</p>
+      </article>
+      <article class="note">
+        <span class="note__num">1860</span>
+        <h3>השכונה הראשונה מחוץ לחומות</h3>
+        <p>משכנות שאננים נבנתה מול הר ציון, מחוץ לחומה, כשהחיים בעיר העתיקה היו צפופים ומסוכנים. מי שעבר לגור כאן נחשב לאמיץ — או לקצת משוגע.</p>
+      </article>
+      <article class="note">
+        <span class="note__num">1948</span>
+        <h3>הרובע היהודי</h3>
+        <p>במלחמת העצמאות נלחמו תושבי הרובע ומגיניו מול המצור עד הכניעה, והרובע נשאר מחוץ לישראל עד 1967. אתרי ההנצחה שבהם עוברים מספרים את הסיפור הזה.</p>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p class="footer__title" id="footerTitle"></p>
+  <p class="footer__meta">
+    <span id="footerDate"></span>
+    <span class="footer__sep" aria-hidden="true">·</span>
+    <span id="footerCount"></span>
+    <span class="footer__sep" aria-hidden="true">·</span>
+    <span id="footerUpdated"></span>
+  </p>
+  <p class="footer__note">עוד תמונות מתווספות ברגע שהן מגיעות מהמדריכה.</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תצוגת תמונה" hidden>
+  <button class="lb__btn lb__close" id="lbClose" type="button" aria-label="סגירה">✕</button>
+  <button class="lb__btn lb__nav lb__nav--prev" id="lbPrev" type="button" aria-label="התמונה הקודמת">›</button>
+  <div class="lb__stage">
+    <img class="lb__img" id="lbImg" alt="">
+  </div>
+  <button class="lb__btn lb__nav lb__nav--next" id="lbNext" type="button" aria-label="התמונה הבאה">‹</button>
+  <div class="lb__bar">
+    <p class="lb__cap" id="lbCaption"></p>
+    <p class="lb__meta"><span class="lb__stop" id="lbStop"></span><span id="lbCount" dir="ltr"></span><a class="lb__geo" id="lbGeo" dir="ltr" target="_blank" rel="noopener" hidden></a></p>
+  </div>
+</div>
+
+<script src="data/trip.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
